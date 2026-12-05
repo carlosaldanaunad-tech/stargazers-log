@@ -1,0 +1,45 @@
+sesion = 0
+calificacion = ""
+
+lista_sesiones = [
+    ]
+
+
+#creo la funcion 
+def clasificar_compromiso(duracion_de_sesion, numero_de_clics): 
+    if duracion_de_sesion > 180 and numero_de_clics > 8:
+        calificacion = "alto"
+    elif duracion_de_sesion < 60 or numero_de_clics < 3: 
+        calificacion = "bajo"
+    else:
+        calificacion = "medio"
+    return calificacion
+
+while True:
+    
+    numero_de_sesiones =  int(input("Escribe el numero de sesiones ")) 
+    if numero_de_sesiones >= 5:
+        break
+    print(" El numero de sesiones debe ser minimo de 5 ")
+
+
+
+
+#creo el ciclo
+for i in range (1,numero_de_sesiones + 1):
+    sesion += 1
+    id_del_cliente = input(f"escribe el ID del cliente {sesion}: ")
+    duracion_de_sesion = int(input(f"Escribe la duración de la sesión en segundos {sesion}: "))
+    numero_de_clics = int(input(f"Escribe el número de clics de la sesión {sesion}: "))
+    
+
+    #creo la matriz de sesiones con los datos de cada sesión
+
+    lista_sesiones.append([id_del_cliente, clasificar_compromiso(duracion_de_sesion, numero_de_clics), duracion_de_sesion, numero_de_clics]) 
+
+
+                                                                        
+                                                                        
+
+for sesion in lista_sesiones:
+    print(f"ID del cliente: {sesion[0]}, Calificación: {sesion[1]}")
